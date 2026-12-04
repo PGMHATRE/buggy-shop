@@ -1,0 +1,54 @@
+[
+  {
+    "type": "error",
+    "level": "error",
+    "error_type": "ZeroDivisionError",
+    "message": "division by zero",
+    "traceback": "Traceback (most recent call last):\n  File \"generate_errors.py\", line 9, in <module>\n    fn()\n  File \"app.py\", line 9, in scenario_1\n    print(average([]))\n          ^^^^^^^^^^^\n  File \"utils/calculator.py\", line 4, in average\n    return total / len(numbers)   # BUG 1: crashes on empty list\n           ~~~~~~^~~~~~~~~~~~~~\nZeroDivisionError: division by zero\n",
+    "source": "utils/calculator.py",
+    "line": 4,
+    "context": {
+      "scenario": "1",
+      "environment": "demo"
+    }
+  },
+  {
+    "type": "error",
+    "level": "error",
+    "error_type": "KeyError",
+    "message": "'banana'",
+    "traceback": "Traceback (most recent call last):\n  File \"generate_errors.py\", line 9, in <module>\n    fn()\n  File \"app.py\", line 13, in scenario_2\n    print(get_stock(\"banana\"))\n          ^^^^^^^^^^^^^^^^^^^\n  File \"utils/inventory.py\", line 6, in get_stock\n    return INVENTORY[item]        # BUG 2: KeyError for unknown items\n           ~~~~~~~~~^^^^^^\nKeyError: 'banana'\n",
+    "source": "utils/inventory.py",
+    "line": 6,
+    "context": {
+      "scenario": "2",
+      "environment": "demo"
+    }
+  },
+  {
+    "type": "error",
+    "level": "error",
+    "error_type": "IndexError",
+    "message": "list index out of range",
+    "traceback": "Traceback (most recent call last):\n  File \"generate_errors.py\", line 9, in <module>\n    fn()\n  File \"app.py\", line 17, in scenario_3\n    print(last_order_total())\n          ^^^^^^^^^^^^^^^^^^\n  File \"utils/orders.py\", line 13, in last_order_total\n    return order_total(ORDERS[-1])          # BUG 3: IndexError when no orders\n                       ~~~~~~^^^^\nIndexError: list index out of range\n",
+    "source": "utils/orders.py",
+    "line": 13,
+    "context": {
+      "scenario": "3",
+      "environment": "demo"
+    }
+  },
+  {
+    "type": "error",
+    "level": "error",
+    "error_type": "TypeError",
+    "message": "'NoneType' object is not subscriptable",
+    "traceback": "Traceback (most recent call last):\n  File \"generate_errors.py\", line 9, in <module>\n    fn()\n  File \"app.py\", line 22, in scenario_4\n    print(customer_email_domain(customers, \"Rohan\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"utils/orders.py\", line 24, in customer_email_domain\n    return customer[\"email\"].split(\"@\")[1]  # BUG 4: TypeError when customer is None\n           ~~~~~~~~^^^^^^^^^\nTypeError: 'NoneType' object is not subscriptable\n",
+    "source": "utils/orders.py",
+    "line": 24,
+    "context": {
+      "scenario": "4",
+      "environment": "demo"
+    }
+  }
+]
