@@ -10,7 +10,9 @@ def order_total(order):
 
 
 def last_order_total():
-    return order_total(ORDERS[-1])          # BUG 3: IndexError when no orders
+    if not ORDERS:
+    return 0
+return order_total(ORDERS[-1])
 
 
 def find_customer(customers, name):
